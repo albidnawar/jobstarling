@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.xlsx
+~$*
+jobfinder.db*
+cv/
+*.pdf
+/*.jpg
+/*.jpeg
+/*.png
+.claude/

@@ -1,0 +1,10 @@
+python-jobspy
+openpyxl
+requests
+beautifulsoup4
+lxml
+flask
+pypdf
+ddgs
+anthropic
+pillow

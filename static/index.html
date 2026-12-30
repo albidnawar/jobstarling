@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Finder</title>
+<meta name="color-scheme" content="dark light">
+<script>document.documentElement.dataset.theme = localStorage.getItem("jf-theme") || "dark";</script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side">
+  <div class="side-brand"><span class="mark" aria-hidden="true"><svg class="ic ai ai-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.52 2.3a.53.53 0 0 1 .96 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.13a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .29-.9l5.17-.76a2.12 2.12 0 0 0 1.6-1.16z"/></svg></span><div><div class="side-k">Junior product roles</div><h1 class="brand">Job Finder</h1></div></div>
+  <div class="side-search"><svg class="ic ai ai-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="side-q" placeholder="Search jobs" aria-label="Search jobs"><kbd>/</kbd></div>
+  <nav class="tabs" role="tablist" aria-label="Sections" aria-orientation="vertical">
+    <button role="tab" data-tab="dashboard" id="tabbtn-dashboard" aria-controls="tab-dashboard" aria-selected="true" tabindex="0" class="active"><svg class="ic ai ai-dash" viewBox="0 0 24 24" aria-hidden="true"><rect class="p1" width="7" height="9" x="3" y="3" rx="1"/><rect class="p2" width="7" height="5" x="14" y="3" rx="1"/><rect class="p3" width="7" height="9" x="14" y="12" rx="1"/><rect class="p4" width="7" height="5" x="3" y="16" rx="1"/></svg><span>Dashboard</span></button>
+    <button role="tab" data-tab="jobs" id="tabbtn-jobs" aria-controls="tab-jobs" aria-selected="false" tabindex="-1"><svg class="ic ai ai-case" viewBox="0 0 24 24" aria-hidden="true"><path class="handle" d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span>Jobs</span><span class="badge" id="nav-new" hidden></span></button>
+    <button role="tab" data-tab="sources" id="tabbtn-sources" aria-controls="tab-sources" aria-selected="false" tabindex="-1"><svg class="ic ai ai-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path class="meridian" d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Websites</span></button>
+    <button role="tab" data-tab="discover" id="tabbtn-discover" aria-controls="tab-discover" aria-selected="false" tabindex="-1"><svg class="ic ai ai-compass" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path class="needle" d="m16.24 7.76-1.8 5.41a2 2 0 0 1-1.27 1.27L7.76 16.24l1.8-5.41a2 2 0 0 1 1.27-1.27z"/></svg><span>Discover</span></button>
+    <button role="tab" data-tab="cv" id="tabbtn-cv" aria-controls="tab-cv" aria-selected="false" tabindex="-1"><svg class="ic ai ai-file" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path class="l1" d="M8 9h2"/><path class="l2" d="M8 13h8"/><path class="l3" d="M8 17h8"/></svg><span>My CV</span></button>
+  </nav>
+  <div class="side-foot">
+    <div class="me"><span class="avatar" id="me-av" aria-hidden="true"></span><div class="me-text"><div class="me-n" id="me-name">Job Finder</div><div class="me-e" id="me-mail">Local portal</div></div>
+      <button class="btn ghost theme-btn" id="theme" type="button" aria-label="Switch between midnight and light theme" title="Switch theme"><svg class="sun ai ai-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon ai ai-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div>
+    <div class="side-note">Runs on this PC only · 127.0.0.1</div>
+  </div>
+</aside>
+<div class="panel">
+<header class="topbar">
+  <nav class="crumbs" aria-label="Breadcrumb"><span>Job Finder</span><span aria-hidden="true">/</span><span id="crumb" aria-current="page">Dashboard</span></nav>
+  <div class="top-right">
+    <button class="pill" id="run-pill" type="button" title="Open scraping progress">
+      <span class="dot idle" id="run-dot"></span><span id="run-label">Idle</span>
+      <span class="mini"><i id="run-mini"></i></span>
+    </button>
+    <button class="btn primary" id="run-all" type="button"><svg class="ic ai ai-refresh" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>Search all now</button>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+  <!-- ============================== DASHBOARD -->
+  <section id="tab-dashboard" class="tab active" role="tabpanel" aria-labelledby="tabbtn-dashboard">
+    <div class="page-head"><h2 class="page-title" id="hello">Dashboard</h2><div class="page-sub" id="hello-sub"></div></div>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="dgrid">
+      <div class="card">
+        <div class="card-head"><div class="ch"><span class="ch-ic"><svg class="ic ai ai-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.52 2.3a.53.53 0 0 1 .96 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.13a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .29-.9l5.17-.76a2.12 2.12 0 0 0 1.6-1.16z"/></svg></span><div><h2>Top new matches</h2><div class="hint">Best-scoring jobs from the last 24 hours, or the best overall if none are new</div></div></div>
+          <button class="link-btn" type="button" data-goto="jobs">See all jobs <svg class="ic ai ai-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
+        <div id="top-new"></div>
+      </div>
+
+      <div class="card" id="progress-card">
+        <div class="card-head"><div class="ch"><span class="ch-ic"><svg class="ic ai ai-refresh" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></span><div><h2>Scraping progress</h2><div class="hint" id="prog-sub">No search running</div></div></div></div>
+        <div class="bar-outer"><div class="bar-inner" id="prog-bar"></div></div>
+        <label class="switch"><input type="checkbox" id="sched-toggle"><span>Auto-search on schedule</span></label>
+        <ul class="steps" id="prog-steps"><li class="muted">Nothing running</li></ul>
+        <div class="sub-h">Next scheduled searches</div>
+        <ul class="next" id="prog-next"></ul>
+        <details class="log-wrap"><summary>Activity log</summary><pre class="log" id="prog-log"></pre></details>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="ch"><span class="ch-ic"><svg class="ic ai ai-cal" viewBox="0 0 24 24" aria-hidden="true"><path class="peg p1" d="M8 2v4"/><path class="peg p2" d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span><div><h2>Recently posted</h2><div class="hint">Matching jobs per posting date, strong matches (70+) in orange</div></div></div>
+          <div class="seg" role="group" aria-label="Date range" id="date-range"><button type="button" data-days="7">7D</button><button type="button" data-days="21" class="on" aria-pressed="true">21D</button><button type="button" data-days="60">60D</button></div></div>
+        <div class="sumrow" id="date-sum"></div>
+        <div id="c-date"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="ch"><span class="ch-ic"><svg class="ic ai ai-trend" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path class="line" pathLength="1" d="M7 16l4-4 4 4 5-6"/></svg></span><div><h2>Application pipeline</h2><div class="hint" id="pipe-sub">Change a job's status in the Jobs tab</div></div></div></div>
+        <div id="c-status" class="meters"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="ch"><span class="ch-ic"><svg class="ic ai ai-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path class="b3" d="M18 17V9"/><path class="b2" d="M13 17V5"/><path class="b1" d="M8 17v-3"/></svg></span><div><h2>How well jobs fit your CV</h2><div class="hint">Jobs per match-score band, 70 and up highlighted</div></div></div></div>
+        <div id="c-score"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="ch"><span class="ch-ic"><svg class="ic ai ai-list" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/><path class="l1" d="M8 6h13"/><path class="l2" d="M8 12h13"/><path class="l3" d="M8 18h13"/></svg></span><div><h2>Jobs by website</h2><div class="hint">Matching jobs from each source</div></div></div>
+          <button class="link-btn" type="button" data-goto="sources">Manage <svg class="ic ai ai-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
+        <div id="c-source" class="meters"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== JOBS -->
+  <section id="tab-jobs" class="tab" role="tabpanel" aria-labelledby="tabbtn-jobs">
+    <div class="filters" role="search">
+      <label>Search<input type="search" id="q" placeholder="Title, company or skill"></label>
+      <label>Website<select id="f-source"><option value="">All</option></select></label>
+      <label>Open to Bangladesh?<select id="f-elig"><option value="">Any</option><option>Yes</option><option>Check</option><option>Relocation</option></select></label>
+      <label>Mode<select id="f-mode"><option value="">Any</option></select></label>
+      <label>Status<select id="f-status"><option value="">Any</option></select></label>
+      <label>Posted<select id="f-posted"><option value="">Any time</option><option value="1">Last 24 hours</option><option value="3">Last 3 days</option><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option><option value="-30">Over 30 days ago</option></select></label>
+      <label>Still hiring?<select id="f-hiring"><option value="live">Hide closed</option><option value="open">Confirmed hiring</option><option value="unknown">Not checked yet</option><option value="closed">Closed only</option><option value="">Show all</option></select></label>
+      <label>Min score<select id="f-score"><option value="cfg">Default</option><option value="0">Any</option><option value="50">50+</option><option value="60">60+</option><option value="70">70+</option><option value="80">80+</option></select></label>
+      <label class="check"><input type="checkbox" id="f-new"> New only</label>
+      <label class="check"><input type="checkbox" id="f-hide"> Hide applied &amp; rejected</label>
+      <span class="count" id="count"></span>
+      <button class="btn" id="check-now" type="button" title="Visit job pages to see which ones are still taking applications">Check which are still hiring</button>
+      <a class="btn" href="/api/export" id="export">Download Excel</a>
+      <div class="check-line" id="check-line" role="status"></div>
+    </div>
+    <div class="card flush">
+      <div class="tscroll">
+        <table id="tbl">
+          <thead><tr>
+            <th data-sort="score">Score</th><th data-sort="title">Job</th><th data-sort="company">Company</th>
+            <th data-sort="location">Location</th><th data-sort="eligible">Open to BD?</th><th data-sort="source">Website</th>
+            <th data-sort="posted">Posted</th><th data-sort="exp_years">Exp.</th><th data-sort="status">Status</th><th>Apply</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="more" id="more"></div>
+    </div>
+  </section>
+
+  <!-- ============================== SOURCES -->
+  <section id="tab-sources" class="tab" role="tabpanel" aria-labelledby="tabbtn-sources">
+    <div class="card">
+      <h2>Add a website</h2>
+      <div class="hint">Paste any job board or company careers page. The app works out how to read it, searches it on your schedule and adds matching jobs.</div>
+      <div class="add-row">
+        <input type="url" id="src-url" placeholder="https://jobs.lever.co/company   or   https://site.com/jobs?q={q}">
+        <label>Search every <select id="src-int">
+          <option value="30">30 min</option><option value="60">1 hour</option><option value="180" selected>3 hours</option>
+          <option value="360">6 hours</option><option value="720">12 hours</option><option value="1440">24 hours</option></select></label>
+        <button class="btn" id="src-test" type="button">Test</button>
+        <button class="btn primary" id="src-add" type="button">Connect</button>
+      </div>
+      <div id="src-result" class="result"></div>
+      <details class="help"><summary>Which websites work?</summary>
+        <ul>
+          <li><b>Company job boards</b> on Greenhouse, Lever, Ashby, Workable and SmartRecruiters are read through their public APIs and are the most reliable.</li>
+          <li><b>RSS feeds</b> and pages with <b>schema.org JobPosting</b> data (common on career sites) are read fully.</li>
+          <li><b>Search pages</b>: put <code>{q}</code> where the search words go, e.g. <code>https://www.example.com/jobs?q={q}&amp;l=remote</code>. Every search term from <i>My CV</i> will be run through it.</li>
+          <li><b>Other pages</b>: links whose text looks like a matching job title are collected. Sites that build their page with JavaScript or block bots may return nothing. Use <b>Test</b> first.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="card flush">
+      <div class="card-head pad"><div><h2>Connected websites</h2><div class="hint">Turn sources on or off, choose how often each is searched, or run one now.</div></div></div>
+      <div class="tscroll">
+        <table id="src-tbl">
+          <thead><tr><th>Website</th><th>Type</th><th>On</th><th>Search every</th><th>Last search</th><th>Last result</th><th>Next search</th><th>Matches</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== DISCOVER -->
+  <section id="tab-discover" class="tab" role="tabpanel" aria-labelledby="tabbtn-discover">
+    <div class="card">
+      <div class="card-head">
+        <div><h2>Find more websites</h2>
+          <div class="hint" id="disc-sub">Searches the web (DuckDuckGo) with your search terms for job boards and for companies hiring for your roles, then suggests websites to connect.</div></div>
+        <div class="row-gap">
+          <label>Auto-search every <select id="disc-every"><option value="0">Off</option><option value="12">12 hours</option><option value="24">24 hours</option><option value="72">3 days</option><option value="168">Week</option></select></label>
+          <button class="btn primary" id="disc-run" type="button">Search the web now</button>
+        </div>
+      </div>
+    </div>
+    <h3 class="section-h">Companies hiring for your roles <span class="muted" id="n-company"></span></h3>
+    <div class="cards" id="sugg-company"></div>
+    <h3 class="section-h">Job boards &amp; portals <span class="muted" id="n-board"></span></h3>
+    <div class="cards" id="sugg-board"></div>
+  </section>
+
+  <!-- ============================== CV -->
+  <section id="tab-cv" class="tab" role="tabpanel" aria-labelledby="tabbtn-cv">
+    <div class="grid2">
+      <div class="card">
+        <h2>Your CV</h2>
+        <div class="hint" id="cv-sub"></div>
+        <label class="drop" id="drop">
+          <input type="file" id="cv-file" accept=".pdf,.docx,.txt" hidden>
+          <span><b>Upload a new CV</b><br><span class="muted">PDF, DOCX or TXT. Drop it here or click. All jobs are re-scored.</span></span>
+        </label>
+        <div class="sub-h">Skills the app uses for matching <span class="muted" id="n-skills"></span></div>
+        <div class="chips" id="my-skills"></div>
+        <div class="add-row small">
+          <input list="skill-list" id="skill-add" placeholder="Add a skill"><datalist id="skill-list"></datalist>
+          <button class="btn" id="skill-add-btn" type="button">Add</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Search settings</h2>
+        <div class="hint">Used by every website. Saving re-scores all jobs.</div>
+        <div class="form">
+          <label>Search terms (one per line)<textarea id="s-terms" rows="6"></textarea></label>
+          <div class="form-row">
+            <label>Years of experience<input type="number" id="s-exp" step="0.5" min="0"></label>
+            <label>Minimum score to show<input type="number" id="s-min" min="0" max="100"></label>
+            <label>Only jobs posted in last (days)<input type="number" id="s-days" min="1" max="60"></label>
+            <label>Results per search<input type="number" id="s-res" min="5" max="100"></label>
+          </div>
+          <label class="check"><input type="checkbox" id="s-drop"> Hide remote jobs restricted to other countries</label>
+          <label>Words that exclude a job title (comma separated)<textarea id="s-excl" rows="3"></textarea></label>
+          <div><button class="btn primary" id="s-save" type="button">Save settings</button> <span class="muted" id="s-msg"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><h2>Application profile (used by the Chrome extension)</h2>
+          <div class="hint">These values fill job application forms. Fields marked <span class="chip">from CV</span> update automatically when you upload a new CV. Anything you type here takes priority.</div></div>
+        <div><button class="btn primary" id="ap-save" type="button">Save profile</button> <span class="muted" id="ap-msg"></span></div>
+      </div>
+      <div class="ap-photo">
+        <img id="ap-photo-img" alt="Your application photo" hidden>
+        <div id="ap-photo-none" class="ap-photo-empty">No photo</div>
+        <div><b>Candidate photo</b>
+          <div class="hint">Attached when a form asks for a photo or picture. Saved as a 300 × 300 JPEG under 100 KB, which most forms accept.</div>
+          <label class="btn" for="ap-photo-in">Upload photo</label><input type="file" id="ap-photo-in" accept="image/*" hidden> <span class="muted" id="ap-photo-msg"></span></div>
+      </div>
+      <div class="ap-grid" id="ap-form"></div>
+      <details class="help"><summary>Install the Chrome extension</summary>
+        <ol>
+          <li>Open <code>chrome://extensions</code> in Chrome and turn on <b>Developer mode</b> (top right).</li>
+          <li>Click <b>Load unpacked</b> and choose the folder <code>D:\My Projects\Job Finder\chrome_extension</code>.</li>
+          <li>Pin <b>Job Finder Autofill</b> from the puzzle-piece menu.</li>
+          <li>Open a job's application form and click the extension, then <b>Autofill this page</b>. Greenhouse, Lever, Ashby, Workday and similar sites also show a floating <b>Autofill with Job Finder</b> button.</li>
+        </ol>
+        <div class="hint">Keep this portal running so the extension gets your latest profile and CV. It keeps a copy for when the portal is closed.</div>
+      </details>
+    </div>
+    <div class="card">
+      <h2>Suggestions from job descriptions</h2>
+      <div class="hint" id="ins-sub"></div>
+      <ul class="tips" id="ins-tips"></ul>
+      <div class="grid2 inner">
+        <div><div class="sub-h">In-demand skills missing from your CV</div><div class="hint">Share of matching job descriptions that mention each skill</div><div id="c-missing"></div></div>
+        <div><div class="sub-h">Your skills employers ask for most</div><div class="hint">Share of matching job descriptions that mention each skill</div><div id="c-strong"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+</div>
+
+<!-- job detail drawer -->
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Job details">
+  <div class="drawer-inner">
+    <button class="btn ghost close" id="drawer-close" type="button" aria-label="Close">&times;</button>
+    <div id="drawer-body"></div>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div id="tip" role="tooltip"></div>
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

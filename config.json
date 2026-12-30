@@ -1,0 +1,61 @@
+{
+  "_comment": "Example settings for the Job Finder portal. Change them on the portal's My CV page, which saves back to this file.",
+  "search_terms": [
+    "Product Manager",
+    "Product Analyst",
+    "Product Owner",
+    "Business Analyst"
+  ],
+  "min_score": 40,
+  "hours_old": 336,
+  "results_per_search": 25,
+  "experience_years": 3,
+  "scheduler_enabled": true,
+  "discover_every_hours": 24,
+  "drop_remote_jobs_not_open_to_bangladesh": true,
+  "fetch_descriptions": true,
+  "linkedin_pause_seconds": 8,
+  "title_core_keywords": [
+    "product manager",
+    "product analyst",
+    "product owner",
+    "business analyst",
+    "product operations"
+  ],
+  "title_adjacent_keywords": [
+    "product specialist",
+    "product designer",
+    "data analyst",
+    "systems analyst",
+    "solutions analyst",
+    "technical product"
+  ],
+  "title_exclude_keywords": [
+    "intern",
+    "sales",
+    "marketing manager",
+    "account manager",
+    "brand manager",
+    "medical",
+    "pharma",
+    "civil",
+    "mechanical"
+  ],
+  "junior_keywords": [],
+  "location_bonus_keywords": [
+    "bangladesh",
+    "dhaka",
+    "chattogram",
+    "chittagong"
+  ],
+  "remote_ok_regions": [
+    "worldwide",
+    "anywhere",
+    "global",
+    "asia",
+    "apac",
+    "south asia",
+    "bangladesh",
+    "international"
+  ]
+}

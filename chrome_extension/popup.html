@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">Job Finder Autofill</div>
+    <div class="status"><span class="dot" id="dot"></span><span id="status">Connecting…</span></div>
+  </header>
+
+  <section class="card" id="who">
+    <div class="name" id="p-name">–</div>
+    <div class="muted" id="p-meta"></div>
+    <div class="muted" id="p-cv"></div>
+  </section>
+
+  <section class="card diag" id="diag" hidden></section>
+  <section class="card match" id="match" hidden></section>
+
+  <button class="btn primary" id="fill" type="button">Autofill this page</button>
+  <label class="check"><input type="checkbox" id="overwrite"> Replace text already in the form</label>
+
+  <div class="row">
+    <button class="btn" id="cover" type="button">Write cover letter</button>
+    <button class="btn" id="applied" type="button">Mark as applied</button>
+  </div>
+
+  <section id="cover-box" hidden>
+    <textarea id="cover-text" rows="9"></textarea>
+    <div class="row">
+      <button class="btn small" id="cover-fill" type="button">Put into the form</button>
+      <button class="btn small" id="cover-copy" type="button">Copy</button>
+    </div>
+    <div class="muted" id="cover-note"></div>
+  </section>
+
+  <section id="result"></section>
+
+  <footer>
+    <a href="#" id="edit">Edit profile &amp; answers in Job Finder</a>
+    <div class="muted">Fields are highlighted <b class="g">green</b> when filled and <b class="y">amber</b> when you need to check them. Nothing is submitted for you.</div>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>
